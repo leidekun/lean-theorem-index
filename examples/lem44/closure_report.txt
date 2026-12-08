@@ -1,0 +1,20 @@
+Transitive import closure of the Lem44 first-derivative artifact
+=================================================================
+
+Root vendored module: PaperLib.NumberTheory.ExponentialSum.KusminLandau
+(the theorem CircleMethod.norm_sum_Ioc_stdExp_le_kusminLandau lives there;
+ the proof file ZetaSumFirstDeriv.lean imports nothing else from PaperLib).
+
+PaperLib files: 3
+     28294 bytes  PaperLib.NumberTheory.Analytic.FareyArcs.Basic
+     16715 bytes  PaperLib.NumberTheory.Analytic.FareyArcs.Defs
+     61708 bytes  PaperLib.NumberTheory.ExponentialSum.KusminLandau
+PaperLib total bytes: 106717
+TauCeti files: 0 []
+Mathlib modules (already on the compiler, not vendored): 5
+    Mathlib.Analysis.Calculus.Deriv.MeanValue
+    Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
+    Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+    Mathlib.NumberTheory.DiophantineApproximation.Basic
+    Mathlib.Topology.Order.IntermediateValue
+UNRESOLVED imports: ['Mathlib.Analysis.Calculus.Deriv.MeanValue', 'Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar', 'Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds', 'Mathlib.NumberTheory.DiophantineApproximation.Basic', 'Mathlib.Topology.Order.IntermediateValue']
