@@ -65,7 +65,7 @@ def main():
     ap.add_argument("--kind", default=None)
     ap.add_argument("--sig", action="store_true")
     ap.add_argument("--files-only", action="store_true")
-    ap.add_argument("--all", action="store_true", help="scan everything (slow); default stops early")
+    ap.add_argument("--fast", type=int, default=0, help="stop after N rows (0 = scan everything)")
     ap.add_argument("--index-dir", default=None)
     args = ap.parse_args()
 
@@ -79,7 +79,9 @@ def main():
         sys.exit(f"no index_* files under {here}")
 
     matchers = [re.compile(p, re.IGNORECASE) for p in args.patterns]
-    budget = 0 if args.all else max(4000, args.limit * 200)
+    # Scan everything by default: an early stop silently misses most of a 5.5M-row
+    # index and produces false "not found" answers. `--fast` opts back in.
+    budget = args.fast if args.fast > 0 else 0
 
     shown = 0
     total = 0
@@ -108,8 +110,8 @@ def main():
     print(f"matched {total} declarations in {len(files)} locations (shown: {shown})")
     for (label, loc), count in sorted(files.items(), key=lambda kv: -kv[1])[:40]:
         print(f"{count:>5}  [{label}]  {loc}")
-    if not args.all:
-        print("(early stop; pass --all for an exhaustive scan)")
+    if args.fast:
+        print("(early stop after %d rows)" % args.fast)
 
 
 if __name__ == "__main__":
